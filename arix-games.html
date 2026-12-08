@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Arix Games</title>
+<meta name="claude:search" content="Arix Games is a small game studio website with two downloadable top-down shooter games for PC, v1 Street Strike and v2 Forest Escape: Road to India. Visitors read about each game and use an Install button to download a zip and follow setup steps. Bold cobalt and yellow arcade look.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap">
+<style>
+:root{--bg:#EEF0FF;--ink:#14163F;--muted:#4A4E7A;--hero:#2B35F0;--hero-ink:#FFFFFF;--sun:#FFD23F;--card:#FFFFFF;--line:#C9CDF5;--mint:#7BE0B5;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0F1030;--ink:#ECEEFF;--muted:#A5A9D8;--hero:#2B35F0;--card:#1A1C4A;--line:#33377E}}
+:root[data-theme="dark"]{--bg:#0F1030;--ink:#ECEEFF;--muted:#A5A9D8;--hero:#2B35F0;--card:#1A1C4A;--line:#33377E}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.5;font-size:17px}
+a,button{font:inherit}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.hero{background:var(--hero);color:var(--hero-ink);padding:28px clamp(20px,5vw,72px) 72px;position:relative;overflow:hidden}
+.top{display:flex;justify-content:space-between;align-items:center;font-weight:600}
+.logo{display:flex;align-items:center;gap:10px;font-size:20px}
+.logo i{width:26px;height:26px;background:var(--sun);display:block;clip-path:polygon(50% 0,100% 100%,0 100%)}
+.top a{color:inherit;text-decoration:none;border-bottom:2px solid var(--sun)}
+h1{margin:64px 0 0;font-weight:800;font-size:clamp(64px,17vw,230px);line-height:.82;letter-spacing:-.045em;font-variation-settings:"opsz" 96}
+h1 span{display:block;color:var(--sun)}
+.lede{max-width:34ch;font-size:clamp(19px,2.4vw,26px);margin:36px 0 0;line-height:1.3}
+.go{display:inline-block;margin-top:28px;background:var(--sun);color:#14163F;font-weight:800;padding:14px 26px;border-radius:999px;text-decoration:none}
+.deco{position:absolute;right:-40px;bottom:-60px;width:min(46vw,520px);opacity:.9;pointer-events:none}
+main{padding:72px clamp(20px,5vw,72px) 24px}
+.games{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:28px;max-width:1200px;margin:0 auto}
+.g{background:var(--card);border:2px solid var(--ink);border-radius:28px;overflow:hidden;display:flex;flex-direction:column}
+.art{aspect-ratio:16/8;border-bottom:2px solid var(--ink);display:block;width:100%}
+.body{padding:26px 28px 30px;display:flex;flex-direction:column;gap:14px;flex:1}
+.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.tag{background:var(--ink);color:var(--bg);font-weight:800;border-radius:8px;padding:2px 12px;font-size:18px}
+.file{color:var(--muted);font-size:15px}
+h2{margin:0;font-size:clamp(30px,4vw,42px);line-height:1;letter-spacing:-.025em;font-weight:800}
+p{margin:0;color:var(--muted)}
+.keys{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.keys li{border:1.5px solid var(--line);border-radius:10px;padding:3px 10px;font-size:14.5px}
+.keys b{font-weight:800;color:var(--ink)}
+.install{margin-top:auto;align-self:flex-start;background:var(--hero);color:#fff;border:0;cursor:pointer;font-weight:800;font-size:18px;padding:15px 30px;border-radius:999px;display:flex;gap:10px;align-items:center}
+.install:hover{background:#1E27C4}
+.need{max-width:1200px;margin:56px auto 0;padding:28px 0 56px;border-top:2px solid var(--line);display:flex;gap:28px;flex-wrap:wrap;justify-content:space-between;color:var(--muted)}
+.need strong{color:var(--ink)}
+code{background:var(--card);border:1.5px solid var(--line);border-radius:7px;padding:1px 8px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.88em;color:var(--ink);word-break:break-all}
+.veil{position:fixed;inset:0;background:rgba(10,11,40,.72);display:none;align-items:center;justify-content:center;padding:20px;z-index:20}
+.veil.on{display:flex}
+.dlg{background:var(--card);color:var(--ink);border:2px solid var(--ink);border-radius:26px;max-width:560px;width:100%;max-height:92vh;overflow:auto;padding:30px}
+.dlg h3{margin:0 0 4px;font-size:30px;letter-spacing:-.02em}
+.dlg ol{padding-left:22px;margin:20px 0;display:grid;gap:14px}
+.dlg li::marker{font-weight:800;color:var(--hero)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.dl{background:var(--sun);color:#14163F;border:2px solid #14163F;font-weight:800;padding:13px 26px;border-radius:999px;cursor:pointer}
+.x{background:none;border:2px solid var(--line);color:var(--ink);padding:11px 22px;border-radius:999px;cursor:pointer}
+.msg{min-height:1.5em;margin-top:14px;font-weight:600}
+@media (prefers-reduced-motion:no-preference){.deco{animation:spin 40s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="top"><div class="logo"><i></i>Arix Games</div><a href="#games">Play</a></div>
+  <h1>Arix<span>Games</span></h1>
+  <p class="lede">Two top-down shooters you can run on your own computer. Download, unzip, play.</p>
+  <a class="go" href="#games">See the games</a>
+  <svg class="deco" viewBox="0 0 200 200" aria-hidden="true"><g fill="none" stroke="#FFD23F" stroke-width="6"><circle cx="100" cy="100" r="88"/><circle cx="100" cy="100" r="52"/></g><path d="M100 12v176M12 100h176" stroke="#FFD23F" stroke-width="6"/></svg>
+</header>
+<main id="games">
+  <div class="games">
+    <article class="g">
+      <svg class="art" viewBox="0 0 320 160" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Top-down city with roads, buildings and a car">
+        <rect width="320" height="160" fill="#3B4066"/>
+        <rect x="0" y="62" width="320" height="36" fill="#23264A"/><rect x="142" y="0" width="36" height="160" fill="#23264A"/>
+        <g stroke="#FFD23F" stroke-width="3" stroke-dasharray="14 12"><path d="M0 80h320M160 0v160"/></g>
+        <g fill="#7C84B8"><rect x="14" y="10" width="90" height="38" rx="3"/><rect x="200" y="12" width="94" height="36" rx="3"/><rect x="18" y="112" width="96" height="36" rx="3"/><rect x="204" y="110" width="90" height="40" rx="3"/></g>
+        <g fill="#A9B0E0"><rect x="26" y="18" width="30" height="22"/><rect x="214" y="20" width="36" height="20"/><rect x="30" y="120" width="34" height="20"/></g>
+        <rect x="60" y="71" width="34" height="18" rx="5" fill="#FF4D3D"/><rect x="80" y="74" width="9" height="12" fill="#FFD23F"/>
+        <circle cx="235" cy="80" r="7" fill="#7BE0B5"/><path d="M235 80h22" stroke="#fff" stroke-width="3"/>
+      </svg>
+      <div class="body">
+        <div class="row"><span class="tag">v1</span><span class="file">v1.py · 16 KB</span></div>
+        <h2>Street Strike</h2>
+        <p>A fast city shooter. Pick from five weapons, steal a car or bike, dash through traffic and patch yourself up mid-fight.</p>
+        <ul class="keys"><li><b>WASD</b> move</li><li><b>Mouse</b> aim and fire</li><li><b>1–5</b> weapons</li><li><b>R</b> reload</li><li><b>F</b> car or bike</li><li><b>E</b> dash</li><li><b>Q</b> heal</li></ul>
+        <button class="install" data-g="v1">Install Street Strike</button>
+      </div>
+    </article>
+    <article class="g">
+      <svg class="art" viewBox="0 0 320 160" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Top-down forest with trees, a dirt road and a wolf">
+        <rect width="320" height="160" fill="#2F6B4A"/>
+        <path d="M-10 120C70 90 120 130 190 90S290 60 330 70" stroke="#C99A62" stroke-width="22" fill="none"/>
+        <g fill="#1E4D35"><circle cx="30" cy="30" r="22"/><circle cx="110" cy="24" r="26"/><circle cx="210" cy="26" r="22"/><circle cx="290" cy="34" r="26"/><circle cx="60" cy="140" r="24"/><circle cx="250" cy="138" r="26"/></g>
+        <g fill="#3E8A5E"><circle cx="30" cy="30" r="12"/><circle cx="110" cy="24" r="14"/><circle cx="210" cy="26" r="12"/><circle cx="290" cy="34" r="14"/><circle cx="60" cy="140" r="13"/><circle cx="250" cy="138" r="14"/></g>
+        <rect x="140" y="104" width="30" height="16" rx="4" fill="#FFD23F"/>
+        <ellipse cx="228" cy="92" rx="12" ry="6" fill="#C9CCD8"/><circle cx="238" cy="91" r="4" fill="#C9CCD8"/>
+      </svg>
+      <div class="body">
+        <div class="row"><span class="tag">v2</span><span class="file">v2.py · 21 KB</span></div>
+        <h2>Forest Escape: Road to India</h2>
+        <p>Survive the wolves, earn money, build a house and find your way out on the road to India. Talk to people you meet along the way.</p>
+        <ul class="keys"><li><b>WASD</b> move</li><li><b>Click / Space</b> shoot</li><li><b>E</b> car or bike</li><li><b>T</b> talk</li><li><b>B</b> build house</li><li><b>M</b> India map</li><li><b>R</b> get up</li></ul>
+        <button class="install" data-g="v2">Install Forest Escape</button>
+      </div>
+    </article>
+  </div>
+  <section class="need">
+    <div><strong>What you need</strong><br>Python 3 and the pygame package.</div>
+    <div><strong>One-time setup</strong><br><code>pip install pygame</code></div>
+    <div><strong>Works on</strong><br>Windows, macOS and Linux.</div>
+  </section>
+</main>
+
+<div class="veil" id="veil"><div class="dlg" role="dialog" aria-modal="true" aria-labelledby="dt">
+  <h3 id="dt"></h3><p id="ds"></p>
+  <ol>
+    <li>Download the zip with the button below, then unzip it.</li>
+    <li>Install Python 3 from python.org if you don’t have it.</li>
+    <li>Open a terminal and run <code>pip install pygame</code></li>
+    <li>In the unzipped folder, run <code id="run"></code></li>
+  </ol>
+  <div class="btns"><button class="dl" id="dl">Download zip</button><button class="x" id="close">Close</button></div>
+  <div class="msg" id="msg" role="status"></div>
+</div></div>
+
+<script>
+const D={
+ v1:{name:"Street Strike",file:"v1",b64:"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"},
+ v2:{name:"Forest Escape: Road to India",file:"v2",b64:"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"}
+};
+let cur=null,dls=null;
+const $=id=>document.getElementById(id), veil=$("veil"), msg=$("msg");
+function bytes(b){const s=atob(b),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return u}
+function open(k,btn){cur=k;$("dt").textContent="Install "+D[k].name;$("ds").textContent="File name: "+D[k].file+".py";$("run").textContent="python "+D[k].file+".py";msg.textContent="";veil.classList.add("on");$("dl").focus();veil._from=btn}
+function close(){veil.classList.remove("on");if(veil._from)veil._from.focus()}
+document.querySelectorAll(".install").forEach(b=>b.addEventListener("click",()=>open(b.dataset.g,b)));
+$("close").addEventListener("click",close);
+veil.addEventListener("click",e=>{if(e.target===veil)close()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&veil.classList.contains("on"))close()});
+(async()=>{try{dls=await claude.use("downloads")}catch(e){dls=null}})();
+$("dl").addEventListener("click",async()=>{
+  if(!cur)return;
+  if(!dls){msg.textContent="Downloads aren’t available in this view. Open this page in a browser tab to download.";return}
+  try{await dls.save({filename:D[cur].file+".zip",data:bytes(D[cur].b64)});msg.textContent="Saved "+D[cur].file+".zip. Unzip it and follow steps 2 to 4."}
+  catch(e){msg.textContent=e&&e.code==="declined"?"Download cancelled. Press Download zip to try again.":"The download didn’t start. Press Download zip to try again."}
+});
+</script>
+</body>
+</html>
